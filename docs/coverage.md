@@ -52,6 +52,15 @@ agent continues to resolve explicitly registered controls by exact ref or label.
 UIKit can embed **all** SwiftUI behavior adapters through `BehaviorController(state:onChange:content:)` using standard view-controller containment. Calendar/color/tree/grid additionally have UIKit factories; rich text and image export have direct UIKit APIs. No application code or services are imported.
 
 Native List, Menu, Picker, Toggle, Button and platform presentation remain appropriate when they already cover the desired behavior. These adapters compose those APIs rather than replacing them.
+| Command | `CommandMenuBehavior` | `BehaviorCommandMenu`; search, disabled rows, page history and native keyboard highlight. `components/command/*` |
+| Trigger Menu | `TriggerMatch` | `BehaviorTriggerMenu` on iOS; caret matching, inline options, keyboard admission and replacement. `components/trigger-menu/*` |
+| Token Input | `TokenInput` | `BehaviorTokenInput`; editable text runs and removable tokens. `components/token-input/*` |
+| Toast | `ToastQueue` | `BehaviorToastRegion`; FIFO timing, announcements, actions and dismissal. `components/toast/*` |
+| Timeline | `TimelineBehavior` | `BehaviorTimeline`; chronological rows and focus navigation. `components/timeline/timeline.ts` |
+| Waterfall | `WaterfallBehavior` | `BehaviorWaterfall`; timing bars on a shared axis with expandable spans. `components/waterfall/*` |
+
+These six ports follow the component contracts at [upstream `cb87d505`](https://github.com/vercel-labs/ui/tree/cb87d50586cd386788d6d4f4bd1774fdaa3c6c6d/packages/core/src/components).
+See [native component recipes](native-catalog-components.md) for API examples and platform details.
 
 ### Deliberate platform boundaries
 
