@@ -29,7 +29,8 @@ import XCTest
     app.buttons["Cancel"].tap()
     XCTAssertEqual(app.staticTexts["recipe-result"].label, "Project kept")
     XCTAssertTrue(trigger.waitForExistence(timeout: 5))
-    let reachable = expectation(for: NSPredicate(format: "hittable == true"), evaluatedWith: trigger)
+    let reachable = expectation(
+      for: NSPredicate(format: "hittable == true"), evaluatedWith: trigger)
     wait(for: [reachable], timeout: 5)
     trigger.tap()
     XCTAssertTrue(app.buttons["Delete"].waitForExistence(timeout: 5))
@@ -70,7 +71,26 @@ import XCTest
       XCTAssertTrue(app.buttons["Team"].isSelected)
       XCTAssertEqual(app.staticTexts["morph-selection"].label, "Selected: Team")
     }
-    app.buttons["Studio"].tap()
+    let studio = app.buttons["Studio"]
+    let team = app.buttons["Team"]
+    let cards = app.buttons["Cards"]
+    let window = app.windows.firstMatch
+    // AnyLayout can leave the accessibility button without a hit point after
+    // the morph. Wait for the card positions and use the real on-screen target.
+    let settled = XCTNSPredicateExpectation(
+      predicate: NSPredicate { _, _ in
+        guard cards.isSelected, studio.exists, team.exists, window.exists else { return false }
+        let frame = studio.frame
+        return !frame.isEmpty && frame.minY >= team.frame.maxY && window.frame.contains(frame)
+      }, object: nil)
+    XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 5), .completed)
+    if studio.isHittable {
+      studio.tap()
+    } else {
+      studio.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    }
+    XCTAssertTrue(studio.isSelected)
+    XCTAssertEqual(app.staticTexts["morph-selection"].label, "Selected: Studio")
     app.buttons["Chips"].tap()
     XCTAssertTrue(app.buttons["Studio"].isSelected)
     XCTAssertFalse(app.buttons["Team"].isSelected)
