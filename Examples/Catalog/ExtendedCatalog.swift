@@ -6,7 +6,7 @@ import UIKit
 
 enum ExtendedStory: String, CaseIterable, Identifiable {
   case calendar, color, tree, grid, drag, resize, crop, carousel, editor, menu, overlays,
-    measurements, agent, chat
+    measurements, agent, chat, command, triggerMenu, tokenInput, toast, timeline, waterfall
   var id: String { rawValue }
   var title: String {
     switch self {
@@ -24,6 +24,12 @@ enum ExtendedStory: String, CaseIterable, Identifiable {
     case .measurements: "Native measurements"
     case .agent: "Agent observe & act"
     case .chat: "Streaming chat"
+    case .command: "Command menu"
+    case .triggerMenu: "Trigger menu"
+    case .tokenInput: "Token input"
+    case .toast: "Toast notifications"
+    case .timeline: "Timeline"
+    case .waterfall: "Waterfall"
     }
   }
 }
@@ -89,6 +95,8 @@ struct BehaviorDemo: View {
   @ViewBuilder private var demo: some View {
     switch story {
     case .chat: EmptyView()
+    case .command, .triggerMenu, .tokenInput, .toast, .timeline, .waterfall:
+      RemainingCatalog(story: story)
     case .calendar:
       BehaviorCalendar($calendar)
       Text(

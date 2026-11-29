@@ -129,6 +129,10 @@ motion.
 
 [Reproduce these recordings](docs/media/README.md).
 
+The native catalog also shows command palettes with subpages, caret suggestions,
+editable tokens, queued notifications, event timelines, and expandable trace
+waterfalls. See [native component recipes](docs/native-catalog-components.md).
+
 ## Streaming chat
 
 Version 0.3.0 adds reading-position restoration, activity expansion state and
