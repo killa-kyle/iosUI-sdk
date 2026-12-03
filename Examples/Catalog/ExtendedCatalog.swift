@@ -7,6 +7,7 @@ import UIKit
 enum ExtendedStory: String, CaseIterable, Identifiable {
   case calendar, color, tree, grid, drag, resize, crop, carousel, editor, menu, overlays,
     measurements, agent, chat, command, triggerMenu, tokenInput, toast, timeline, waterfall
+  case inbox, inlineRename, roleAccess, kitchenTimer, brightness
   var id: String { rawValue }
   var title: String {
     switch self {
@@ -30,6 +31,11 @@ enum ExtendedStory: String, CaseIterable, Identifiable {
     case .toast: "Toast notifications"
     case .timeline: "Timeline"
     case .waterfall: "Waterfall"
+    case .inbox: "Inbox gestures and shortcuts"
+    case .inlineRename: "Inline file rename"
+    case .roleAccess: "Permission tree"
+    case .kitchenTimer: "Kitchen timer wheel"
+    case .brightness: "Brightness slider"
     }
   }
 }
@@ -80,7 +86,9 @@ struct BehaviorDemo: View {
   @AccessibilityFocusState private var restored: String?
   @State private var measurement = BehaviorRect(width: 0, height: 0)
   var body: some View {
-    if story == .chat {
+    if story == .inbox {
+      NativeInbox().navigationTitle(story.title).navigationBarTitleDisplayMode(.inline)
+    } else if story == .chat {
       ChatInteractionCatalog().navigationTitle(story.title)
         .navigationBarTitleDisplayMode(.inline)
     } else if ProcessInfo.processInfo.arguments.contains("--showcase") {
@@ -94,7 +102,11 @@ struct BehaviorDemo: View {
   }
   @ViewBuilder private var demo: some View {
     switch story {
-    case .chat: EmptyView()
+    case .chat, .inbox: EmptyView()
+    case .inlineRename: InlineFileRename()
+    case .roleAccess: RoleAccessExample()
+    case .kitchenTimer: KitchenTimerExample()
+    case .brightness: BrightnessSliderExample()
     case .command, .triggerMenu, .tokenInput, .toast, .timeline, .waterfall:
       RemainingCatalog(story: story)
     case .calendar:

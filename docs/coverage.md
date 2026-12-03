@@ -5,6 +5,9 @@ This is a semantic native adaptation, not a GitHub source fork or drop-in bindin
 
 ## Upstream sync
 
+[Native example ports](upstream-examples.md) track the source and iOS adaptation
+for each catalog story from upstream `87a6562`.
+
 Reviewed [Vercel UI SDK changes through 926dab8](https://github.com/vercel-labs/ui/compare/63df19ae09452fb185d54275404da044f0addda2...926dab872d1f2aa23df4bd9b5cf21c879c9abac9).
 The new capability in this range is [cancellable agent approval](https://github.com/vercel-labs/ui/pull/906)
 in `packages/core/src/page/agent/agent.ts`. Native callers cancel the Swift task
