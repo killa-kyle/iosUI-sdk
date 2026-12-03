@@ -77,6 +77,16 @@ try {
         `Missing preview: ${entry.id}`,
       );
   }
+  await page.goto(`${origin}/examples/`);
+  await page.getByRole("link", { name: "Native interaction examples" }).click();
+  await page.getByRole("heading", { name: "Native interaction examples" }).waitFor();
+  assert.equal(await page.locator("#api-body tr").count(), 5);
+  assert.match(
+    await page.getByRole("link", { name: "Inbox Swift source" }).getAttribute("href"),
+    /blob\/main\/Examples\/Catalog\/Recipes\/NativeInbox\.swift$/,
+  );
+  assert.match(await page.locator("#source-link").getAttribute("href"), /blob\/main\/docs\/upstream-examples\.md$/);
+
   await visit("calendar");
   await page.getByRole("tab", { name: "UIKit", exact: true }).click();
   assert.match(

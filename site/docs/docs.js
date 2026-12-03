@@ -222,8 +222,10 @@ function render(initial = false) {
   const path = current.source.startsWith("UIBehavior")
     ? `Sources/${current.source}`
     : current.source;
-  $("source-link").href =
-    `https://github.com/killa-kyle/iosUI-sdk/blob/0.3.0/${path}`;
+  const source = $("source-link");
+  source.href =
+    `https://github.com/killa-kyle/iosUI-sdk/blob/${current.sourceRevision || "0.3.0"}/${path}`;
+  source.textContent = current.sourceLabel || "View Swift source ↗";
   const index = pages.indexOf(current);
   for (const [direction, offset] of [
     ["previous", -1],

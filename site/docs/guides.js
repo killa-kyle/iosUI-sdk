@@ -1,4 +1,6 @@
 import { chatGuides } from "./chat-guides.js";
+const recipes = "https://github.com/killa-kyle/iosUI-sdk/blob/main/Examples/Catalog/Recipes";
+
 export const guides = [
   {
     id: "introduction",
@@ -46,9 +48,9 @@ export const guides = [
       "Add the Swift package in Xcode and choose the products your target uses.",
     body: [
       "In Xcode, choose File → Add Package Dependencies and enter https://github.com/killa-kyle/iosUI-sdk. Select UIBehaviorCore, UIBehaviorSwiftUI and/or UIBehaviorUIKit.",
-      "Version 0.4.0 includes the behavior models and native adapters listed in the docs. Add the products your app uses.",
+      "Version 0.5.0 adds command and trigger menus, token input, toast notifications, timeline and waterfall layouts.",
     ],
-    code: '.package(\n    url: "https://github.com/killa-kyle/iosUI-sdk.git",\n    from: "0.4.0"\n)',
+    code: '.package(\n    url: "https://github.com/killa-kyle/iosUI-sdk.git",\n    from: "0.5.0"\n)',
     notes: [
       "Pin a version or revision and use its matching API reference.",
       "UIBehaviorUIKit can host every shared SwiftUI adapter through BehaviorController; direct UIKit APIs also cover choices, values, TextKit, image crop export and measurement.",
@@ -101,6 +103,39 @@ export const guides = [
         "Consumer skill",
         "Native component composition and validation guidance.",
       ],
+    ],
+  },
+  {
+    id: "native-examples",
+    title: "Native interaction examples",
+    group: "Get started",
+    description: "Run five SwiftUI demos and read the code behind each interaction.",
+    body: [
+      "Open the BehaviorCatalog scheme, run it on an iPhone simulator, and tap All behavior demos. To open one story directly, add --story and its ID to the scheme’s launch arguments.",
+    ],
+    code: "xcodegen generate --spec Examples/project.yml\nopen Examples/BehaviorCatalog.xcodeproj",
+    codeTitle: "Shell",
+    kind: "guide",
+    core: "Inbox, swipe, keyboard shortcuts, inline rename, permission tree, wheel picker, brightness slider",
+    source: "docs/upstream-examples.md",
+    sourceRevision: "main",
+    sourceLabel: "View upstream references ↗",
+    links: [
+      ["Inbox Swift source", `${recipes}/NativeInbox.swift`],
+      ["Rename Swift source", `${recipes}/InlineFileRename.swift`],
+      ["Permission tree Swift source", `${recipes}/RoleAccessExample.swift`],
+      ["Timer and slider Swift source", `${recipes}/NativePickerExamples.swift`],
+    ],
+    notes: [
+      "Connect a hardware keyboard for the inbox shortcuts: J and K move, S stars, E archives, and ? opens help.",
+      "The catalog uses sample data. The timer demo chooses a duration and the brightness slider updates a preview.",
+    ],
+    api: [
+      ["inbox", "FocusNavigation, Selection, ToastQueue", "Swipe to archive, then Undo to restore the message in order."],
+      ["inlineRename", "FieldValidation", "Edit in place. An invalid or duplicate name keeps the editor open."],
+      ["roleAccess", "Selection", "Change a group’s permissions while keeping required access enabled."],
+      ["kitchenTimer", "SwiftUI wheel Picker", "Spin from 1 to 60 minutes or tap a preset."],
+      ["brightness", "BoundedValue, BehaviorSlider", "Drag from 0% to 100% and watch the preview update."],
     ],
   },
   {
