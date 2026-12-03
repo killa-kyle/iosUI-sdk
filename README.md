@@ -111,6 +111,8 @@ these Swift files, so the example and the running component share the same sourc
 
 ## Native examples
 
+[Run the upstream example ports](docs/upstream-examples.md) in the iOS catalog.
+
 Real iOS simulator recordings of the package's SwiftUI adapters, styled with the
 same palette as the documentation site. Drag/drop and crop retain actual gesture
 motion.
