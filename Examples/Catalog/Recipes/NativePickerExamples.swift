@@ -43,5 +43,6 @@ struct BrightnessSliderExample: View {
       Text("\(Int(brightness.value))%").font(.headline.monospacedDigit())
         .accessibilityIdentifier("brightness-value")
     }
+    .padding(.horizontal, 24)
   }
 }

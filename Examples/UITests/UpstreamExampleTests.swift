@@ -12,7 +12,9 @@ import XCTest
   private func expectLabel(_ element: XCUIElement, _ label: String) {
     let predicate = NSPredicate(format: "label == %@", label)
     let expectation = XCTNSPredicateExpectation(predicate: predicate, object: element)
-    XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 5), .completed)
+    XCTAssertEqual(
+      XCTWaiter.wait(for: [expectation], timeout: 5), .completed,
+      "Expected \(label), got \(element.label)")
   }
 
   func testInboxSelectionSwipeAndUndo() {
@@ -93,9 +95,17 @@ import XCTest
     let slider = app.sliders["brightness-slider"]
     XCTAssertTrue(slider.waitForExistence(timeout: 5))
     let value = app.staticTexts["brightness-value"]
-    slider.adjust(toNormalizedSliderPosition: 1)
+    expectLabel(value, "0%")
+    // Drag the thumb past each end to cover the track and the native drag threshold.
+    let minThumb = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.5))
+    let maxThumb = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
+    let leftEdge = slider.coordinate(withNormalizedOffset: CGVector(dx: -0.1, dy: 0.5))
+    let rightEdge = slider.coordinate(withNormalizedOffset: CGVector(dx: 1.1, dy: 0.5))
+    minThumb.press(
+      forDuration: 0.1, thenDragTo: rightEdge, withVelocity: .slow, thenHoldForDuration: 0.2)
     expectLabel(value, "100%")
-    slider.adjust(toNormalizedSliderPosition: 0)
+    maxThumb.press(
+      forDuration: 0.1, thenDragTo: leftEdge, withVelocity: .slow, thenHoldForDuration: 0.2)
     expectLabel(value, "0%")
   }
 }

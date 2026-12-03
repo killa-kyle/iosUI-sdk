@@ -9,19 +9,21 @@ struct NativeInbox: View {
     let id: String
     let sender: String
     let subject: String
+    let position: Int
     var starred = false
   }
 
   @State private var messages = [
-    Message(id: "design", sender: "Maya Chen", subject: "Design review moved to Thursday"),
-    Message(id: "invoice", sender: "Billing", subject: "Your invoice is ready"),
-    Message(id: "photos", sender: "Sam Lee", subject: "Photos from the offsite"),
+    Message(
+      id: "design", sender: "Maya Chen", subject: "Design review moved to Thursday", position: 0),
+    Message(id: "invoice", sender: "Billing", subject: "Your invoice is ready", position: 1),
+    Message(id: "photos", sender: "Sam Lee", subject: "Photos from the offsite", position: 2),
   ]
   @State private var active = Selection<String>(selected: ["design"])
   @State private var focus = FocusNavigation<String>(focused: "design", wraps: false)
   @State private var help = Disclosure()
   @State private var notices = ToastQueue()
-  @State private var archived: [String: (message: Message, index: Int)] = [:]
+  @State private var archived: [String: Message] = [:]
   @AccessibilityFocusState private var accessibilityRow: String?
 
   var body: some View {
@@ -134,15 +136,16 @@ struct NativeInbox: View {
         accessibilityRow = replacement
       }
     }
-    archived[id] = (message, index)
+    archived[id] = message
     notices.enqueue(
       BehaviorToast(id, title: "Message archived", action: "Undo", duration: 8),
       at: ProcessInfo.processInfo.systemUptime)
   }
 
   private func restore(_ id: String) {
-    guard let entry = archived.removeValue(forKey: id) else { return }
-    messages.insert(entry.message, at: min(entry.index, messages.count))
+    guard let message = archived.removeValue(forKey: id) else { return }
+    let index = messages.firstIndex { $0.position > message.position } ?? messages.endIndex
+    messages.insert(message, at: index)
     select(id)
     accessibilityRow = id
   }
